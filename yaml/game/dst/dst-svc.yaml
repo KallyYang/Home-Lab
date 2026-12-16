@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dst-admin-go-svc-1
+  namespace: game
+  labels:
+    app: dst-admin-go
+spec:
+  selector:
+    app: dst-admin-go # 这个选择器需要匹配你的 Deployment 中 Pod 的 label
+  ports:
+    - name: http
+      protocol: TCP
+      port: 8082
+      targetPort: 8082
+  type: ClusterIP # 默认为 ClusterIP，如果需要从集群外部访问，可以改为 NodePort 或 LoadBalancer
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dst-admin-go-svc-2
+  namespace: game
+  labels:
+    app: dst-admin-go
+spec:
+  selector:
+    app: dst-admin-go # 这个选择器需要匹配你的 Deployment 中 Pod 的 label
+  ports:
+    - name: game-udp-1
+      protocol: UDP
+      port: 10999
+      targetPort: 10999
+      nodePort: 30999
+    - name: game-udp-2
+      protocol: UDP
+      port: 10998
+      targetPort: 10998
+      nodePort: 30998
+  type: NodePort # 默认为 ClusterIP，如果需要从集群外部访问，可以改为 NodePort 或 LoadBalancer
+

@@ -1,0 +1,27 @@
+#apiVersion: v1
+#kind: PersistentVolume
+#metadata:
+#  name: dst-pv
+#  namespace: game
+#spec:
+#  capacity:
+#    storage: 15Gi
+#  accessModes:
+#    - ReadWriteMany
+#  nfs:
+#    server: 192.168.2.128
+#    path: /volume1/k8s-nfs/dst/
+#  persistentVolumeReclaimPolicy: Retain
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dst-pvc
+  namespace: game
+spec:
+  storageClassName: nfs-csi
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 15Gi

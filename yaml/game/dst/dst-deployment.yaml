@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dst-admin-go
+  namespace: game
+  labels:
+    app: dst-admin-go
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dst-admin-go
+  template:
+    metadata:
+      labels:
+        app: dst-admin-go
+    spec:
+      # nodeName: k8s-n02
+      containers:
+      - name: dst-admin-go
+        image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/hujinbo23/dst-admin-go:1.6.1
+        ports:
+        - containerPort: 8082
+          protocol: TCP
+        - containerPort: 10999
+          protocol: UDP
+        - containerPort: 10998
+          protocol: UDP
+        volumeMounts:
+        - name: dst-data
+          mountPath: /root/.klei/DoNotStarveTogether
+          subPath: save/
+        - name: dst-data
+          mountPath: /app/backup
+          subPath: backup/
+        - name: dst-data
+          mountPath: /app/steamcmd
+          subPath: steamcmd/
+        - name: dst-data
+          mountPath: /app/dst-dedicated-server
+          subPath: server/
+        - name: dst-data
+          mountPath: /app/password.txt
+          subPath: panel/password.txt
+        - name: dst-data
+          mountPath: /app/dst-db
+          subPath: panel/dst-db
+        - name: dst-data
+          mountPath: /app/first
+          subPath: panel/first
+      volumes:
+      - name: dst-data
+        persistentVolumeClaim:
+          claimName: dst-pvc
