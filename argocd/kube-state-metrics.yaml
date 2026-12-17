@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kube-state-metrics
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/KallyYang/Home-Lab.git
+    targetRevision: main
+    path: yaml/monitoring/kube-state-metrics-configs
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
