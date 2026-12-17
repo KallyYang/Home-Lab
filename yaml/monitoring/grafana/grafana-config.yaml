@@ -1,0 +1,105 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-configmap
+  namespace: monitoring
+data:
+  grafana.ini: |
+    # 应用模式
+    app_mode = production
+
+    # 数据存储路径及时间配置
+    [paths]
+    # 明确指定数据路径（虽然默认就是 /var/lib/grafana，但建议显式配置）
+    data = /var/lib/grafana
+    # 超过给定持续时间的临时文件将被删除
+    temp_data_lifetime = 24h
+    logs = /var/lib/grafana/logs
+    plugins = /var/lib/grafana/plugins
+    provisioning = /etc/grafana/provisioning
+
+    # 服务器基础配置
+    [server]
+    protocol = http
+    http_port = 3000
+    domain = grafana.kallyyang.com
+    enforce_domain = false
+    # root_url = %(protocol)s://%(domain)s:%(http_port)s/
+    root_url = https://%(domain)s/
+    serve_from_sub_path = false
+    router_logging = false
+    static_root_path = public
+    enable_gzip = false
+
+    # 数据库配置：生产可切换为”mysql”、"postgres”、“sqlite3”等
+    [database]
+    type = sqlite3
+    host = 127.0.0.1:3306
+    name = grafana
+    user = root
+    # 仅在运行单个 Grafana 实例时设置为 false。
+    high_availability = true
+    # 最大空闲连接设置，默认为 2
+    max_idle_conn = 2
+    # 最大连接设置，默认为 0（表示未设置）
+    max_open_conn = 0
+    # 连接最大生命周期默认为 14400（表示 14400 秒或 4 小时）
+    conn_max_lifetime = 14400
+    # 设置为 true 以记录 SQL 调用和执行时间。
+    log_queries =
+    # 对于 "postgres"，使用 "disable"、"require" 或 "verify-full"
+    # 对于 "mysql"，使用 "true"、"false" 或 "skip-verify"。
+    ssl_mode = disable
+    # 对于 "postgres"，使用 "1" 启用或 "0" 禁用 SNI
+    ssl_sni =
+    # 仅适用于 "sqlite3"，相对于 data_path 设置的路径
+    path = /var/lib/grafana/grafana.db
+
+    # 安全配置
+    [security]
+    # 禁用首次启动 Grafana 时创建管理员用户
+    disable_initial_admin_creation = false
+    # 默认管理员用户，在启动时创建
+    admin_user = Kally
+    # 当前用于信封加密的密钥提供程序，默认为 secret_key 指定的静态值
+    encryption_provider = secretKey.v1
+    # 禁用对暴力登录尝试的保护
+    disable_brute_force_login_protection = false
+    # 用户被锁定之前的最大失败登录尝试次数
+    brute_force_login_protection_max_attempts = 5
+    # 禁用按用户名对暴力登录尝试的保护
+    disable_username_login_protection = false
+    # 禁用按 IP 地址对暴力登录尝试的保护
+    disable_ip_address_login_protection = true
+
+    [auth.basic]
+    enabled = true
+    password_policy = false
+    
+    # 禁用匿名访问（安全）
+    [auth.anonymous]
+    enabled = false
+   
+    [auth.proxy]
+    enabled = true
+    header_name = cf-access-authenticated-user-email
+    header_property = email
+    auto_sign_up = true
+    enable_login_token = false
+
+    # 是否打开默认数据面板
+    [public_dashboards]
+    enabled = true
+    
+    [dashboards]
+    versions_to_keep = 20
+    min_refresh_interval = 5s
+    
+    [log]
+    mode = console
+    level = info
+    
+    # 健康检查和指标
+    [metrics]
+    enabled = true
+

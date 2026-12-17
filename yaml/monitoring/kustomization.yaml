@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - grafana/grafana-config.yaml
+  - grafana/grafana-deploy.yaml
+  - grafana/grafana-httproute.yaml
+  - grafana/grafana-pvc.yaml
+  - grafana/grafana-svc.yaml
+  - kube-state-metrics-configs
+  - prometheus/prometheus-config.yaml
+  - prometheus/prometheus-deploy.yaml
+  - prometheus/prometheus-pvc.yaml
+  - prometheus/prometheus-rbac.yaml
+  - prometheus/prometheus-svc.yaml
