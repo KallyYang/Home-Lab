@@ -32,7 +32,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: cloudflared
-          image: cloudflare/cloudflared:2026.8.3
+          image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/cloudflare/cloudflared:2026.12.2
           imagePullPolicy: IfNotPresent
           args:
             - tunnel
