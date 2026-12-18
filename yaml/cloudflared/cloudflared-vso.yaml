@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cloudflared-vault
+  namespace: cloudflared
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+automountServiceAccountToken: false
+---
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultAuth
+metadata:
+  name: cloudflared
+  namespace: cloudflared
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+spec:
+  vaultConnectionRef: vault/shared-vault
+  method: kubernetes
+  mount: kubernetes
+  kubernetes:
+    role: cloudflared-tunnel
+    serviceAccount: cloudflared-vault
+    audiences:
+      - vault
+---
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultStaticSecret
+metadata:
+  name: cloudflared-tunnel-token
+  namespace: cloudflared
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  vaultAuthRef: cloudflared
+  mount: kv
+  path: cloudflared/tunnel
+  type: kv-v2
+  refreshAfter: 1m
+  destination:
+    name: cloudflared-tunnel-token
+    create: false
+    transformation:
+      excludeRaw: true

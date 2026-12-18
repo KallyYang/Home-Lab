@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cloudflared
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/KallyYang/Home-Lab.git
+    targetRevision: main
+    path: yaml/cloudflared
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cloudflared
