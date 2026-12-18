@@ -31,9 +31,22 @@ spec:
       containers:
       - name: grafana
         image: grafana/grafana:12.3.0
-        envFrom:
-        - secretRef:
-            name: grafana-runtime-credentials
+        env:
+        - name: GRAFANA_ADMIN_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: grafana-vault-credentials
+              key: GF_SECURITY_ADMIN_PASSWORD
+        - name: GRAFANA_ADMIN_EMAIL
+          valueFrom:
+            secretKeyRef:
+              name: grafana-vault-credentials
+              key: GF_SECURITY_ADMIN_EMAIL
+        - name: GRAFANA_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: grafana-vault-credentials
+              key: GF_SECURITY_SECRET_KEY
         ports:
         - containerPort: 3000
           name: http

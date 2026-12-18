@@ -1,0 +1,24 @@
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultConnection
+metadata:
+  name: shared-vault
+  namespace: vault
+spec:
+  address: http://vault.vault.svc:8200
+---
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultAuth
+metadata:
+  name: shared-kv
+  namespace: vault
+spec:
+  vaultConnectionRef: shared-vault
+  allowedNamespaces:
+    - monitoring
+  method: kubernetes
+  mount: kubernetes
+  kubernetes:
+    role: k8s-kv-reader
+    serviceAccount: vso-kv-reader
+    audiences:
+      - vault

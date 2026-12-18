@@ -6,6 +6,7 @@ resources:
   - grafana/grafana-httproute.yaml
   - grafana/grafana-pvc.yaml
   - grafana/grafana-svc.yaml
+  - grafana/grafana-vault-static-secret.yaml
   - kube-state-metrics-configs
   - prometheus/prometheus-config.yaml
   - prometheus/prometheus-deploy.yaml

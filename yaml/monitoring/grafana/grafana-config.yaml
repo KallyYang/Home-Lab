@@ -61,6 +61,9 @@ data:
     disable_initial_admin_creation = false
     # 默认管理员用户，在启动时创建
     admin_user = Kally
+    admin_password = ${GRAFANA_ADMIN_PASSWORD}
+    admin_email = ${GRAFANA_ADMIN_EMAIL}
+    secret_key = ${GRAFANA_SECRET_KEY}
     # 当前用于信封加密的密钥提供程序，默认为 secret_key 指定的静态值
     encryption_provider = secretKey.v1
     # 禁用对暴力登录尝试的保护
