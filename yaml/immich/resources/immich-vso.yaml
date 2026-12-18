@@ -40,3 +40,5 @@ spec:
   destination:
     name: immich-postgres-secret
     create: false
+    transformation:
+      excludeRaw: true
