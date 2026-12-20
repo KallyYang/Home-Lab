@@ -1,0 +1,41 @@
+global:
+  image:
+    tag: "v3.5.7"
+
+configs:
+  params:
+    # HTTPS 由 Gateway 终止，Gateway 到 Argo CD 使用 HTTP。
+    server.insecure: true
+
+server:
+  service:
+    type: ClusterIP
+
+dex:
+  image:
+    repository: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/ghcr.io/dexidp/dex
+    tag: "v2.46.1"
+
+# 默认安装不创建 PVC，因此不需要指定 nfs-csi。
+# HTTPRoute 随 Helm release 一起安装和卸载。
+extraObjects:
+  - apiVersion: gateway.networking.k8s.io/v1
+    kind: HTTPRoute
+    metadata:
+      name: argocd
+      namespace: argocd
+    spec:
+      parentRefs:
+        - name: traefik-gateway
+          namespace: traefik
+          sectionName: websecure
+      hostnames:
+        - argocd.kallyyang.com # 改为实际域名，并将 DNS 指向 Gateway。
+      rules:
+        - matches:
+            - path:
+                type: PathPrefix
+                value: /
+          backendRefs:
+            - name: argocd-server
+              port: 80
