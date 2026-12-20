@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://argoproj.github.io/argo-helm
+      chart: argo-cd
+      targetRevision: "10.20.12"
+      helm:
+        releaseName: argocd
+        valueFiles:
+          - $values/yaml/argocd/values.yaml
+        valuesObject:
+          crds:
+            install: false
+          configs:
+            secret:
+              createSecret: false
+          redisSecretInit:
+            enabled: false
+          redis:
+            existingSecret: argocd-redis
+    - repoURL: https://github.com/KallyYang/Home-Lab.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
