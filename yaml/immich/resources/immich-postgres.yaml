@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
       - name: postgres
-        image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
+        image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/ghcr.io/immich-app/postgres:19-vectorchord1.5.0
         securityContext:
           runAsUser: 1024
           runAsGroup: 100
