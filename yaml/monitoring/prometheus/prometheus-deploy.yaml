@@ -16,6 +16,8 @@ spec:
         app: prometheus
     spec:
       serviceAccountName: prometheus
+      strategy:
+        type: Recreate
       containers:
       - name: prometheus
         image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/prom/prometheus:v3.13.7
