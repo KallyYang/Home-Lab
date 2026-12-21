@@ -30,7 +30,7 @@ image:
   pullPolicy: IfNotPresent
   registry: swr.cn-north-4.myhuaweicloud.com
   repository: ddn-k8s/docker.io/traefik
-  tag: v3.6.12
+  tag: v3.8.3
 ingressClass:
   enabled: false
 ingressRoute:
