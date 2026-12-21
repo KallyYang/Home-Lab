@@ -30,7 +30,7 @@ spec:
         #    runAsUser: 0
       containers:
       - name: grafana
-        image: grafana/grafana:12.3.0
+        image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/grafana/grafana:13.4.0
         env:
         - name: GRAFANA_ADMIN_PASSWORD
           valueFrom:
