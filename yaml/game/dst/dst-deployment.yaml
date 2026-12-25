@@ -18,7 +18,7 @@ spec:
       # nodeName: k8s-n02
       containers:
       - name: dst-admin-go
-        image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/ghcr.io/carrot-hu23/dst-admin-go:1.6.5.1
+        image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/ghcr.io/carrot-hu23/dst-admin-go:1.6.6
         ports:
         - containerPort: 8082
           protocol: TCP
